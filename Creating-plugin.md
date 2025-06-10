@@ -18,19 +18,29 @@ This will add pages and content addins from `/org/example/TestAddin/test.ui` to 
 using Gtk 4.0;
 using Tuner 1;
 
+// Set translation domain
+// Required if you need custom translation
+// in your plugin
 translation-domain "your-translations";
 
+// Add new page to sidebar
 Tuner.PanelPage {
     title: _("Test Page");
-    tag: "testtag";
+    tag: "testtag"; // Required if you want make your page extensible
     icon-name: "help-info-symbolic";
 
+    // Creates new Adw.PreferenceGroup that that can be extended
+    // by other plugins if id specified
+    // Also allows to use widgets from libtuner
     Tuner.Group your_group_tag {
         title: _("Group Title");
 
+        // Adw.SwitchRow with binding support
+        // Can only be added to Tuner.Group
         Tuner.Switch {
             title: _("Over Amplification");
 
+            // Binds this switch to GSettings
             binding: Tuner.Setting {
                 schema-id: "org.gnome.desktop.sound";
                 schema-key: "allow-volume-above-100-percent";
